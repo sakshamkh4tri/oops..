@@ -62,38 +62,71 @@
 // operator overloading
 
 
+// #include<bits/stdc++.h>
+// using namespace std;
+// class fraction{
+//     public:
+//     int num;
+//     int den;
+//     fraction(int num, int den){
+//         this->num=num;
+//         this->den=den;
+//     }
+
+//     void display(){
+//         cout<<num<<"/"<<den<<endl;
+//     }
+
+//     fraction operator+(fraction f){      // return type will also be a fraction
+//         int newNum =this->num*f.den + f.num*this->den;
+//         int newDen = this->den*f.den;
+//         fraction ans(newNum, newDen); // ek new fraction create kra jo new num aur den ko store kre
+//         return ans;
+//     }
+    
+// };
+// int main()
+// {
+//     fraction f1(1,2);
+//     fraction f2(1,3);
+//     f1.display();
+//     f2.display();
+//     //fraction f3 = f1.add(f2);  // if we want ki f1.add(f2) ki jagah f1+f2 kru then change fxn name from add to operator+
+//     fraction f3 = f1+f2;
+//     f3.display();
+
+// return 0;
+// }
+
+// unary operator overloading
+
 #include<bits/stdc++.h>
 using namespace std;
-class fraction{
+class space{
     public:
-    int num;
-    int den;
-    fraction(int num, int den){
-        this->num=num;
-        this->den=den;
+    int x,y,z;
+    space(int x , int y, int z){
+        this->x = x;
+        this->y = y;
+        this->z = z;
     }
-
     void display(){
-        cout<<num<<"/"<<den<<endl;
+        cout<<"x="<<x<<endl;
+        cout<<"y="<<y<<endl;
+        cout<<"z="<<z<<endl;
     }
-
-    fraction operator+(fraction f){      // return type will also be a fraction
-        int newNum =this->num*f.den + f.num*this->den;
-        int newDen = this->den*f.den;
-        fraction ans(newNum, newDen); // ek new fraction create kra jo new num aur den ko store kre
-        return ans;
+    void operator-(){
+        x=-x;
+        y=-y;
+        z=-z;
     }
-    
 };
 int main()
 {
-    fraction f1(1,2);
-    fraction f2(1,3);
-    f1.display();
-    f2.display();
-    //fraction f3 = f1.add(f2);  // if we want ki f1.add(f2) ki jagah f1+f2 kru then change fxn name from add to operator+
-    fraction f3 = f1+f2;
-    f3.display();
+    space s(10,-20,30);
+    s.display();
+    -s;
+    s.display();
 
 return 0;
 }

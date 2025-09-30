@@ -109,57 +109,91 @@
 
 //multiple constructor (we can create multiple constructor but no of parameters must be different if no of parameter is also saee then parameters must be diff )
 
+// #include<bits/stdc++.h>
+// using namespace std;
+// class student{    
+//     public:             // student is just a datatype like int,float 
+//     int rolno;
+//     float cgpa;
+//     string name;
+//     string gender;
+
+//     student(){  // default constructor
+
+//     }
+
+//     student(string s,int r, int g, string gen){  // const no 1 (4 parameters)
+//         name=s;
+//         rolno=r;
+//         cgpa=g;
+//         gender=gen;
+//     }
+
+//     student(string s ,int r, float g){     //  const no 2 ( 3parameterized constructor)
+//         name=s;
+//         rolno=r;
+//         cgpa=g;
+//     }
+// };
+
+
+// int main()
+// {
+//     student s1("saksham khatri",512,8.98);     // constructor call //becoz we have used constructor so there is no need to write seperately     
+//     s1.cgpa=9.24; // it will overwrite cgpa
+
+//     student s2;                   // due to default constructor           
+//     s2.name="bhaskar";
+//     s2.rolno=516;
+//     s2.cgpa=8.8;
+    
+//     student s3("shrestha",69,9.6,"transgender");     // due to 4 parameterized const 
+    
+//     student s4=s1;  // copying the details of object s1 to s4
+//     s4.name="anaisha";  // although it is copied detail but it will only make changes to s4 not s1 (deep copy)
+
+//     student s5(s1); // another way of copying (deep copy)
+   
+//     cout<<s1.rolno<<" "<<s1.name<<" "<<s1.cgpa<<endl;     // printing object 
+//     cout<<s2.rolno<<" "<<s2.name<<" "<<s2.cgpa<<endl;
+//     cout<<s3.rolno<<" "<<s3.name<<" "<<s3.cgpa<<" "<<s3.gender<<endl;
+//     cout<<s4.rolno<<" "<<s4.name<<" "<<s4.cgpa<<endl;
+//     cout<<s5.rolno<<" "<<s5.name<<" "<<s5.cgpa<<endl;
+
+    
+// return 0;
+// }
+
+
+// copy constructor
+
 #include<bits/stdc++.h>
 using namespace std;
-class student{    
-    public:             // student is just a datatype like int,float 
-    int rolno;
-    float cgpa;
-    string name;
-    string gender;
-
-    student(){  // default constructor
-
+class sample{
+    public:
+    int a,b,c;
+    sample(int x, int y, int z){
+        a=x;
+        b=y;
+        c=z;
     }
-
-    student(string s,int r, int g, string gen){  // const no 1 (4 parameters)
-        name=s;
-        rolno=r;
-        cgpa=g;
-        gender=gen;
+    sample(sample &p){    // copy const
+        a=p.a;
+        b=p.b;
+        c=p.c;
     }
-
-    student(string s ,int r, float g){     //  const no 2 ( 3parameterized constructor)
-        name=s;
-        rolno=r;
-        cgpa=g;
+    void display(){
+        cout<<a<<" "<<b<<" "<<c<<" "<<endl;
     }
 };
 
-
 int main()
 {
-    student s1("saksham khatri",512,8.98);     // constructor call //becoz we have used constructor so there is no need to write seperately     
-    s1.cgpa=9.24; // it will overwrite cgpa
+    sample s1(10,20,30);
+    sample s2(s1);
+    s1.display();    //10 20 30 
+    s2.display();   // 10 20 30 
 
-    student s2;                   // due to default constructor           
-    s2.name="bhaskar";
-    s2.rolno=516;
-    s2.cgpa=8.8;
-    
-    student s3("shrestha",69,9.6,"transgender");     // due to 4 parameterized const 
-    
-    student s4=s1;  // copying the details of object s1 to s4
-    s4.name="anaisha";  // although it is copied detail but it will only make changes to s4 not s1 (deep copy)
 
-    student s5(s1); // another way of copying (deep copy)
-   
-    cout<<s1.rolno<<" "<<s1.name<<" "<<s1.cgpa<<endl;     // printing object 
-    cout<<s2.rolno<<" "<<s2.name<<" "<<s2.cgpa<<endl;
-    cout<<s3.rolno<<" "<<s3.name<<" "<<s3.cgpa<<" "<<s3.gender<<endl;
-    cout<<s4.rolno<<" "<<s4.name<<" "<<s4.cgpa<<endl;
-    cout<<s5.rolno<<" "<<s5.name<<" "<<s5.cgpa<<endl;
-
-    
 return 0;
 }
